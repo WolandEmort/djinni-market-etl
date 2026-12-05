@@ -4,8 +4,10 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
+
 from bs4 import BeautifulSoup
 from curl_cffi import requests
+
 from config import BASE_URL, logger
 
 SESSION_KWARGS = {
@@ -84,9 +86,7 @@ def parse_salaries_page(html: str) -> dict:
         avg_pokes_label = cand_card.find(lambda tag: tag.name == "small" and "Пропозицій в середньому" in tag.text)
         if avg_pokes_label:
             data["candidates_avg_pokes"] = (
-                avg_pokes_label.find_parent("div", class_="row")
-                .find("div", class_="col-auto")
-                .get_text(strip=True)
+                avg_pokes_label.find_parent("div", class_="row").find("div", class_="col-auto").get_text(strip=True)
             )
 
     jobs_card = soup.find("div", id="jobs_card")
@@ -106,9 +106,7 @@ def parse_salaries_page(html: str) -> dict:
         avg_applies_label = jobs_card.find(lambda tag: tag.name == "small" and "Відгуків в середньому" in tag.text)
         if avg_applies_label:
             data["jobs_avg_applies"] = (
-                avg_applies_label.find_parent("div", class_="row")
-                .find("div", class_="col-auto")
-                .get_text(strip=True)
+                avg_applies_label.find_parent("div", class_="row").find("div", class_="col-auto").get_text(strip=True)
             )
 
     index_card = soup.find("div", id="djinni_index_card")
@@ -150,12 +148,7 @@ def extract_data(exp_levels: list, work_formats: list, max_workers: int = 4) -> 
         if not categories:
             raise RuntimeError("Критична помилка: список категорій порожній.")
 
-    tasks = [
-        (category, exp, wf)
-        for category in categories
-        for exp in exp_levels
-        for wf in work_formats
-    ]
+    tasks = [(category, exp, wf) for category in categories for exp in exp_levels for wf in work_formats]
     total = len(tasks)
     logger.info(
         f"Знайдено категорій: {len(categories)}. Очікувана кількість сторінок: {total} (потоків: {max_workers})"

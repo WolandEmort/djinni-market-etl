@@ -1,13 +1,14 @@
 import re
-import pandas as pd
+
 import numpy as np
+import pandas as pd
 
 
 def parse_salary_range(val):
     if pd.isna(val) or not val:
         return np.nan, np.nan, np.nan
 
-    numbers = re.findall(r'\d+', str(val))
+    numbers = re.findall(r"\d+", str(val))
     if not numbers:
         return np.nan, np.nan, np.nan
 
@@ -47,10 +48,16 @@ def transform_data(raw_data: list[dict]) -> pd.DataFrame:
             )
 
     numeric_cols = [
-        "candidates_count", "candidates_diff", "candidates_avg_pokes",
-        "jobs_count", "jobs_diff", "jobs_avg_applies",
-        "djinni_index", "index_diff",
-        "index_applies_total", "index_pokes_total"
+        "candidates_count",
+        "candidates_diff",
+        "candidates_avg_pokes",
+        "jobs_count",
+        "jobs_diff",
+        "jobs_avg_applies",
+        "djinni_index",
+        "index_diff",
+        "index_applies_total",
+        "index_pokes_total",
     ]
     for col in numeric_cols:
         if col in df.columns:

@@ -1,9 +1,11 @@
 import os
-import time
 import sys
+import time
+
+import pandas as pd
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
-import pandas as pd
+
 from config import logger
 
 
@@ -53,7 +55,7 @@ def load_data(df: pd.DataFrame):
                     cand_salary_min, cand_salary_max, cand_salary_mid,
                     jobs_salary_min, jobs_salary_max, jobs_salary_mid
                 )
-                SELECT 
+                SELECT
                     snapshot_date::date, category, experience_years, work_format,
                     candidates_count, candidates_diff, candidates_avg_pokes,
                     jobs_count, jobs_diff, jobs_avg_applies,
@@ -61,7 +63,7 @@ def load_data(df: pd.DataFrame):
                     cand_salary_min, cand_salary_max, cand_salary_mid,
                     jobs_salary_min, jobs_salary_max, jobs_salary_mid
                 FROM {temp_table}
-                ON CONFLICT (snapshot_date, category, experience_years, work_format) 
+                ON CONFLICT (snapshot_date, category, experience_years, work_format)
                 DO UPDATE SET
                     candidates_count = EXCLUDED.candidates_count,
                     candidates_diff = EXCLUDED.candidates_diff,
@@ -86,6 +88,6 @@ def load_data(df: pd.DataFrame):
 
         logger.info(f"ETL процес успішний: оброблено {len(df)} рядків.")
 
-    except Exception as e:
+    except Exception:
         logger.error("Помилка при виконанні Load-стадії БД.", exc_info=True)
         sys.exit(1)
