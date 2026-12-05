@@ -1,0 +1,10 @@
+-r requirements.txt
+
+ruff
+
+pytest
+
+ipykernel
+jupyterlab
+matplotlib
+seaborn
