@@ -23,14 +23,14 @@ SELECT
 
     CAST(candidates_count AS INTEGER) AS candidates_count,
     CAST(candidates_diff AS INTEGER) AS candidates_diff,
-    CAST(candidates_avg_pokes AS NUMERIC(5,2)) AS candidates_avg_pokes,
+    CAST(candidates_avg_pokes AS NUMERIC(7,2)) AS candidates_avg_pokes,
 
     CAST(jobs_count AS INTEGER) AS jobs_count,
     CAST(jobs_diff AS INTEGER) AS jobs_diff,
-    CAST(jobs_avg_applies AS NUMERIC(5,2)) AS jobs_avg_applies,
+    CAST(jobs_avg_applies AS NUMERIC(7,2)) AS jobs_avg_applies,
 
-    CAST(djinni_index AS NUMERIC(5,2)) AS djinni_index,
-    CAST(index_diff AS NUMERIC(5,2)) AS index_diff,
+    CAST(djinni_index AS NUMERIC(7,2)) AS djinni_index,
+    CAST(index_diff AS NUMERIC(7,2)) AS index_diff,
     CAST(index_applies_total AS INTEGER) AS index_applies_total,
     CAST(index_pokes_total AS INTEGER) AS index_pokes_total,
 
