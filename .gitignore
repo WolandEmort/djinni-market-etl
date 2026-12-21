@@ -1,11 +1,15 @@
 .venv/
 venv/
 env/
+.env
 __pycache__/
 *.pyc
 .idea/
 .vscode/
 data/
+logs/
+dbt_djinni/.user.yml
+repomix-output.xml
 *.csv
 *.xlsx
 *.parquet
