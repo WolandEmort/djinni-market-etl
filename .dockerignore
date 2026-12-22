@@ -1,0 +1,48 @@
+# Version control & CI
+.git/
+.gitignore
+.github/
+
+# Secrets & local environments
+.env
+.env.*
+.venv/
+venv/
+env/
+
+# IDE & local notes
+.idea/
+.vscode/
+AGENTS.md
+PLAN.md
+repomix-output.xml
+
+# Python & tool caches
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Tests, notebooks, docs & dev config
+tests/
+notebooks/
+README.md
+pyproject.toml
+requirements-dev.txt
+docker-compose.yml
+Dockerfile
+.dockerignore
+
+# Data & logs
+data/
+logs/
+*.csv
+*.xlsx
+*.parquet
+*.db
+
+# dbt generated artifacts
+dbt_djinni/target/
+dbt_djinni/logs/
+dbt_djinni/dbt_packages/
+dbt_djinni/.user.yml
