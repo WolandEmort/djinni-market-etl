@@ -68,8 +68,10 @@ def test_load_data_exits_when_required_env_missing(monkeypatch):
     assert exc.value.code == 1
 
 
-def test_load_data_defaults_empty_port_and_sslmode(monkeypatch):
-    _set_db_env(monkeypatch, port="", sslmode=None)
+@pytest.mark.parametrize("port", ["", None])
+@pytest.mark.parametrize("sslmode", ["", None])
+def test_load_data_defaults_empty_port_and_sslmode(monkeypatch, port, sslmode):
+    _set_db_env(monkeypatch, port=port, sslmode=sslmode)
     conn_mock = MagicMock()
     engine_mock = _make_mock_engine(conn_mock)
     create_engine_mock = MagicMock(return_value=engine_mock)

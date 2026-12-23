@@ -19,7 +19,7 @@ def load_data(df: pd.DataFrame):
     db_host = os.getenv("DB_HOST", "localhost")
     db_port = int(os.getenv("DB_PORT") or "5432")
     db_name = os.getenv("DB_NAME")
-    db_sslmode = os.getenv("DB_SSLMODE", "require")
+    db_sslmode = os.getenv("DB_SSLMODE") or "require"
 
     if not all([db_user, db_password, db_name, db_host]):
         logger.error("Відсутні змінні середовища для БД (.env).")

@@ -67,13 +67,13 @@ def transform_data(raw_data: list[dict]) -> pd.DataFrame:
         df[["cand_salary_min", "cand_salary_max", "cand_salary_mid"]] = (
             df["candidates_expected_salary"].apply(parse_salary_range).apply(pd.Series)
         )
-        df.drop(columns=["candidates_expected_salary"], inplace=True)
+        df = df.drop(columns=["candidates_expected_salary"])
 
     if "jobs_salary_range" in df.columns:
         df[["jobs_salary_min", "jobs_salary_max", "jobs_salary_mid"]] = (
             df["jobs_salary_range"].apply(parse_salary_range).apply(pd.Series)
         )
-        df.drop(columns=["jobs_salary_range"], inplace=True)
+        df = df.drop(columns=["jobs_salary_range"])
 
     df.columns = [col.lower() for col in df.columns]
 
